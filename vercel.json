@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/sbi-stock.js": {
+      "runtime": "@vercel/node"
+    }
+  }
+}

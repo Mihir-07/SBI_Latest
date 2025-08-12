@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI Stock - Tomorrow's Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .label {
+            font-weight: normal;
+        }
+        .value {
+            font-weight: bold;
+        }
+        .prediction {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f5f5f5;
+            border: 1px solid #ccc;
+        }
+        .prediction h2 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .high {
+            color: green;
+        }
+        .low {
+            color: red;
+        }
+        .source {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+        }
+        .update {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+        .loading {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>SBI Stock Analysis</h1>
+    
+    <div id="loading" class="loading">Loading real data...</div>
+    
+    <div id="content" style="display: none;">
+        <div class="data-row">
+            <span class="label">Current Price (NSE)</span>
+            <span class="value" id="currentPrice">-</span>
+        </div>
+        <div class="data-row">
+            <span class="label">Previous Close</span>
+            <span class="value" id="previousClose">-</span>
+        </div>
+        <div class="data-row">
+            <span class="label">Today's High</span>
+            <span class="value" id="dayHigh">-</span>
+        </div>
+        <div class="data-row">
+            <span class="label">Today's Low</span>
+            <span class="value" id="dayLow">-</span>
+        </div>
+        
+        <div class="prediction">
+            <h2>Tomorrow's Prediction</h2>
+            <div class="data-row">
+                <span class="label">Expected High</span>
+                <span class="value high" id="predictedHigh">-</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Expected Low</span>
+                <span class="value low" id="predictedLow">-</span>
+            </div>
+            <div class="data-row">
+                <span class="label">Confidence</span>
+                <span class="value" id="confidence">-</span>
+            </div>
+        </div>
+        
+        <div class="source">
+            <strong>Data Source:</strong> <span id="dataSource">-</span><br>
+            <strong>Last Updated:</strong> <span id="lastUpdated">-</span>
+        </div>
+        
+        <div class="update">
+            <button onclick="fetchData()">Refresh Data</button>
+        </div>
+    </div>
+    
+    <div id="error" class="error" style="display: none;"></div>
+
+    <script>
+        async function fetchData() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            
+            try {
+                // Fetch from local server
+                const response = await fetch('http://localhost:3000/api/sbi-stock');
+                
+                if (!response.ok) {
+                    throw new Error('Server not responding');
+                }
+                
+                const data = await response.json();
+                
+                // Update UI with real data
+                document.getElementById('currentPrice').textContent = `₹${data.currentPrice.toFixed(2)}`;
+                document.getElementById('previousClose').textContent = `₹${(data.previousClose || data.currentPrice).toFixed(2)}`;
+                document.getElementById('dayHigh').textContent = `₹${(data.dayHigh || data.currentPrice).toFixed(2)}`;
+                document.getElementById('dayLow').textContent = `₹${(data.dayLow || data.currentPrice).toFixed(2)}`;
+                
+                // Predictions
+                if (data.predictions) {
+                    document.getElementById('predictedHigh').textContent = `₹${data.predictions.high.toFixed(2)}`;
+                    document.getElementById('predictedLow').textContent = `₹${data.predictions.low.toFixed(2)}`;
+                    document.getElementById('confidence').textContent = `${data.predictions.confidence}%`;
+                }
+                
+                // Source info
+                document.getElementById('dataSource').textContent = data.sources ? data.sources.join(', ') : 'Yahoo Finance';
+                document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString('en-IN');
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+                
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('error').innerHTML = `
+                    <strong>Error:</strong> Cannot connect to data server.<br><br>
+                    Please ensure the server is running:<br>
+                    1. Open terminal in this folder<br>
+                    2. Run: npm start<br>
+                    3. Refresh this page
+                `;
+            }
+        }
+        
+        // Fetch data on page load
+        fetchData();
+        
+        // Auto-refresh every 60 seconds
+        setInterval(fetchData, 60000);
+    </script>
+</body>
+</html>

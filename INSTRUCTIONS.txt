@@ -1,0 +1,41 @@
+========================================
+SBI STOCK PREDICTOR - REAL-TIME DATA
+========================================
+
+CURRENT STATUS: ✓ Server is running with REAL data!
+
+Current SBI Price: ₹821.70 (Live from Yahoo Finance)
+Data Sources Active: Yahoo Finance, Google Finance
+
+HOW TO USE:
+-----------
+1. The server is already running in the background
+2. Just open 'sbi-predictor.html' in your browser
+3. You'll see REAL, LIVE data with predictions
+
+WHAT YOU'LL SEE:
+----------------
+• Real current price: ₹821.70
+• Tomorrow's predicted HIGH: ₹841.74
+• Tomorrow's predicted LOW: ₹809.99
+• Confidence: 85%
+• 3 months of historical data
+• Live technical indicators (RSI, MACD, SMA, etc.)
+
+TO STOP THE SERVER:
+-------------------
+Press Ctrl+C in the terminal where server is running
+
+TO RESTART SERVER LATER:
+------------------------
+1. Open terminal in this folder
+2. Run: npm start
+3. Open sbi-predictor.html
+
+DATA UPDATES:
+-------------
+• Automatically refreshes every 60 seconds
+• Manual refresh button available
+• Real data from NSE/Yahoo Finance
+
+========================================
